@@ -314,4 +314,240 @@
       margin-top: 6px;
     }
 
-    .
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="brand-row">
+      <div class="wv-badge">WV</div>
+      <div class="brand-title-line">
+        <h1>Wild Viderbha</h1>
+        <span class="host-name">| Rahul Gupta |</span>
+      </div>
+    </div>
+    <div class="sub-pill-wrap">
+      <span class="sub-pill">Jungle Safari Tour Packages | Photography | Adventures | Taxi Rentals</span>
+    </div>
+    <p>Enter your safari inquiry details below :</p>
+    <p>So I can check live gates &amp; your stay availability.!</p>
+  </div>
+
+  <form class="card" id="safariInquiry">
+    <div class="inquiry-heading">Safari Inquiry Details</div>
+
+    <!-- 1. Name -->
+    <div class="field-group">
+      <label class="field-label" for="guestName">Full Name <span class="req">*</span></label>
+      <input type="text" id="guestName" placeholder="e.g., Rajesh Deshmukh" required />
+    </div>
+
+    <!-- 2. Contact Number -->
+    <div class="field-group">
+      <label class="field-label" for="guestPhone">Contact / WhatsApp Number <span class="req">*</span></label>
+      <input type="tel" id="guestPhone" placeholder="e.g., 98230XXXXX" required />
+    </div>
+
+    <!-- 3. Parks -->
+    <div class="field-group">
+      <label class="field-label">Preferred Jungle Reserve(s) <span class="req">*</span></label>
+      <span class="hint">Select one or more parks (or choose "Suggest Best Park")</span>
+      <div class="parks-grid">
+        <label class="park-chip"><input type="checkbox" name="parks" value="Tadoba-Andhari"> Tadoba-Andhari</label>
+        <label class="park-chip"><input type="checkbox" name="parks" value="Tipeshwar"> Tipeshwar</label>
+        <label class="park-chip"><input type="checkbox" name="parks" value="Pench (Maharashtra)"> Pench (MH)</label>
+        <label class="park-chip"><input type="checkbox" name="parks" value="Pench (MP)"> Pench (MP)</label>
+        <label class="park-chip"><input type="checkbox" name="parks" value="Umred-Karhandla"> Umred-Karhandla</label>
+        <label class="park-chip"><input type="checkbox" name="parks" value="Melghat"> Melghat</label>
+        <label class="park-chip" style="grid-column: span 2;">
+          <input type="checkbox" name="parks" value="Not sure — Suggest best park"> Not sure — Please suggest the best park for our dates
+        </label>
+      </div>
+    </div>
+
+    <!-- 4. Two Date Slots -->
+    <div class="field-group">
+      <label class="field-label">Preferred Travel Dates <span class="req">*</span></label>
+      <span class="hint">Sharing two date options helps us secure core/best gates if your 1st choice is sold out.</span>
+
+      <!-- Slot 1 -->
+      <div class="slot-box">
+        <div class="slot-title">
+          <span>Date Slot 1 (1st Choice) <span class="req">*</span></span>
+        </div>
+        <div class="date-row">
+          <div>
+            <span>Check-in / From</span>
+            <input type="date" id="slot1From" required />
+          </div>
+          <div>
+            <span>Check-out / To</span>
+            <input type="date" id="slot1To" required />
+          </div>
+        </div>
+      </div>
+
+      <!-- Slot 2 -->
+      <div class="slot-box" style="margin-bottom: 0;">
+        <div class="slot-title">
+          <span>Date Slot 2 (Backup Choice)</span>
+          <span class="badge-opt">Recommended</span>
+        </div>
+        <div class="date-row">
+          <div>
+            <span>Check-in / From</span>
+            <input type="date" id="slot2From" />
+          </div>
+          <div>
+            <span>Check-out / To</span>
+            <input type="date" id="slot2To" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Number of People & Ages -->
+    <div class="field-group">
+      <div class="guests-header">
+        <label class="field-label" style="margin-bottom:0;">Guests &amp; Age of Each Person <span class="req">*</span></label>
+        <span class="count-pill" id="totalGuestsBadge">Total: 2 Guests</span>
+      </div>
+      <span class="hint">Exact ages are required for forest permit rules &amp; child exemptions.</span>
+
+      <div id="guestList"></div>
+
+      <button type="button" class="btn-add-guest" id="addGuestBtn">+ Add Another Person</button>
+    </div>
+
+    <!-- Optional Note -->
+    <div class="field-group">
+      <label class="field-label" for="notes">Special Requests (Optional)</label>
+      <textarea id="notes" rows="2" placeholder="e.g., Need Nagpur pickup, photography Gypsy, 4 safaris, preferred resort tier..."></textarea>
+    </div>
+
+    <button type="submit" class="btn-submit">Send Inquiry on WhatsApp →</button>
+  </form>
+
+  <p class="footer-note">12+ Years of Experience | Rahul Gupta | +91 9890000137</p>
+</div>
+
+<script>
+  const OWNER_WHATSAPP_NUMBER = "919890000137";
+
+  const guestListEl = document.getElementById("guestList");
+  const totalGuestsBadge = document.getElementById("totalGuestsBadge");
+  const addGuestBtn = document.getElementById("addGuestBtn");
+
+  function updateGuestCount() {
+    const rows = guestListEl.querySelectorAll(".guest-row").length;
+    totalGuestsBadge.textContent = `Total: ${rows} ${rows === 1 ? "Guest" : "Guests"}`;
+    guestListEl.querySelectorAll(".guest-row").forEach((row, idx) => {
+      const labelInput = row.querySelector(".guest-label-input");
+      if (!labelInput.value || labelInput.dataset.auto === "true") {
+        labelInput.value = `Guest ${idx + 1}`;
+        labelInput.dataset.auto = "true";
+      }
+      const rmBtn = row.querySelector(".btn-remove");
+      rmBtn.style.visibility = rows > 1 ? "visible" : "hidden";
+    });
+  }
+
+  function addGuestRow(defaultAge = "") {
+    const idx = guestListEl.querySelectorAll(".guest-row").length + 1;
+    const row = document.createElement("div");
+    row.className = "guest-row";
+    row.innerHTML = `
+      <input type="text" class="guest-label-input" value="Guest ${idx}" data-auto="true" placeholder="Name / Label" />
+      <input type="number" class="guest-age-input" min="0" max="105" value="${defaultAge}" placeholder="Age (yrs)" required />
+      <button type="button" class="btn-remove" title="Remove">×</button>
+    `;
+
+    const labelInput = row.querySelector(".guest-label-input");
+    labelInput.addEventListener("input", () => {
+      labelInput.dataset.auto = "false";
+    });
+
+    row.querySelector(".btn-remove").addEventListener("click", () => {
+      row.remove();
+      updateGuestCount();
+    });
+
+    guestListEl.appendChild(row);
+    updateGuestCount();
+  }
+
+  // Start with 2 default guest rows
+  addGuestRow();
+  addGuestRow();
+
+  addGuestBtn.addEventListener("click", () => addGuestRow());
+
+  function formatDate(dateStr) {
+    if (!dateStr) return "";
+    const [y, m, d] = dateStr.split("-");
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return `${d} ${months[parseInt(m, 10) - 1]} ${y}`;
+  }
+
+  document.getElementById("safariInquiry").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("guestName").value.trim();
+    const phone = document.getElementById("guestPhone").value.trim();
+
+    const selectedParks = Array.from(document.querySelectorAll('input[name="parks"]:checked'))
+      .map(cb => cb.value);
+
+    if (selectedParks.length === 0) {
+      alert("Please select at least one jungle reserve (or 'Not sure').");
+      return;
+    }
+
+    const s1From = formatDate(document.getElementById("slot1From").value);
+    const s1To = formatDate(document.getElementById("slot1To").value);
+    const s2From = formatDate(document.getElementById("slot2From").value);
+    const s2To = formatDate(document.getElementById("slot2To").value);
+
+    const guestRows = guestListEl.querySelectorAll(".guest-row");
+    const guestDetails = [];
+    guestRows.forEach((row, i) => {
+      const gLabel = row.querySelector(".guest-label-input").value.trim() || `Guest ${i + 1}`;
+      const gAge = row.querySelector(".guest-age-input").value.trim();
+      guestDetails.push(`• ${gLabel}: ${gAge} yrs`);
+    });
+
+    const notes = document.getElementById("notes").value.trim();
+
+    let msg = `*Wild Viderbha — New Safari Inquiry* 🐅\n\n`;
+    msg += `*Name:* ${name}\n`;
+    msg += `*Contact:* ${phone}\n`;
+    msg += `*Park(s):* ${selectedParks.join(", ")}\n\n`;
+    msg += `*1st Choice Dates:* ${s1From} to ${s1To}\n`;
+    msg += `*2nd Choice Dates:* ${s2From && s2To ? `${s2From} to ${s2To}` : "Flexible / Not specified"}\n\n`;
+    msg += `*Total Guests:* ${guestRows.length}\n`;
+    msg += `${guestDetails.join("\n")}\n`;
+
+    if (notes) {
+      msg += `\n*Notes:* ${notes}\n`;
+    }
+
+    msg += `\nPlease share safari gate & stay availability.`;
+
+    const waUrl = `https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, "_blank");
+  });
+</script>
+
+</body>
+</html>
