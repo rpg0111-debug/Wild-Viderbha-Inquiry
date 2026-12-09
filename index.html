@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Viderbha — Rahul Gupta | Jungle Safari Inquiry</title>
+  <style>
+    :root {
+      --forest: #14452f;
+      --forest-dark: #0d2f20;
+      --ochre: #c96a1b;
+      --ochre-light: #fff4ea;
+      --bg: #faf8f2;
+      --card: #ffffff;
+      --text: #1c2420;
+      --muted: #5a6660;
+      --border: #dfe4df;
+      --whatsapp: #1ea851;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px 12px 40px;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--forest), var(--forest-dark));
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(20, 69, 47, 0.14);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .wv-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 13px;
+      background: repeating-linear-gradient(
+        -55deg,
+        #f27405 0px,
+        #f27405 8px,
+        #181818 8px,
+        #181818 12.5px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      color: #fff;
+      text-shadow: 0 1px 3px #000, 0 0 6px #000;
+      border: 2px solid #ffb347;
+      flex-shrink: 0;
+    }
+
+    .brand-title-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      line-height: 1.2;
+      letter-spacing: 0.2px;
+    }
+
+    .host-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffd394;
+    }
+
+    .sub-pill-wrap {
+      text-align: center;
+      margin: 8px 0 10px;
+    }
+
+    .sub-pill {
+      display: inline-block;
+      background: #ffb347;
+      color: #14261c;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .header p {
+      font-size: 13.5px;
+      color: #e4ede8;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .inquiry-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--forest-dark);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--forest-dark);
+      margin-bottom: 6px;
+    }
+
+    .req { color: #d93025; }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+    }
+
+    /* Park Chips */
+    .parks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .park-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #fcfdfb;
+      user-select: none;
+    }
+
+    .park-chip input {
+      accent-color: var(--forest);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .park-chip:has(input:checked) {
+      border-color: var(--forest);
+      background: #eef6f1;
+      color: var(--forest-dark);
+    }
+
+    /* Date Slot Box */
+    .slot-box {
+      background: #f7faf8;
+      border: 1px solid #dce6e0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .slot-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge-opt {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ochre);
+      background: var(--ochre-light);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .date-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .date-row span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+
+    /* Guest Age Rows */
+    .guests-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .count-pill {
+      background: var(--forest);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .guest-row {
+      display: grid;
+      grid-template-columns: 1fr 95px 36px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .btn-remove {
+      height: 42px;
+      border: 1px solid #f1c8c5;
+      background: #fff5f5;
+      color: #c5221f;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add-guest {
+      width: 100%;
+      padding: 10px;
+      background: var(--ochre-light);
+      color: var(--ochre);
+      border: 1.5px dashed var(--ochre);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    /* Submit Button */
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(30, 168, 81, 0.28);
+      margin-top: 6px;
+    }
+
+    .
