@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wild Viderbha — Rahul Gupta | Jungle Safari Inquiry</title>
+  <title>Wild Vidarbha — Rahul Gupta | Jungle Safari Inquiry</title>
   <style>
     :root {
       --forest: #14452f;
@@ -21,54 +21,114 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding: 16px 12px 40px;
+      line-height: 1.45;
+      padding: 12px 10px 36px;
     }
 
     .container {
-      max-width: 520px;
+      max-width: 500px;
       margin: 0 auto;
     }
 
-    /* Header */
+    /* Language Toggle Bar */
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .lang-btn {
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 99px;
+      border: 1.5px solid var(--forest);
+      background: #ffffff;
+      color: var(--forest);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--forest);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(20, 69, 47, 0.22);
+    }
+
+    /* Header Banner */
     .header {
+      position: relative;
+      overflow: hidden;
       background: linear-gradient(135deg, var(--forest), var(--forest-dark));
       color: #fff;
-      border-radius: 16px;
-      padding: 20px 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 18px rgba(20, 69, 47, 0.14);
+      border-radius: 14px;
+      padding: 16px 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(20, 69, 47, 0.16);
+    }
+
+    /* Golden SVG Tiger Pugmarks Trail near top-right beside name */
+    .paw-trail {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .paw-svg {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      fill: #ffb347;
+      opacity: 0.45;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+    }
+
+    .paw-1 { top: 8px;  right: 108px; transform: rotate(42deg); }
+    .paw-2 { top: 28px; right: 80px;  transform: rotate(56deg); }
+    .paw-3 { top: 14px; right: 48px;  transform: rotate(38deg); }
+    .paw-4 { top: 36px; right: 18px;  transform: rotate(52deg); }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
     }
 
     .brand-row {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
+    /* Larger WV Logo Badge */
     .wv-badge {
-      width: 54px;
-      height: 54px;
-      border-radius: 13px;
+      width: 68px;
+      height: 68px;
+      border-radius: 15px;
       background: repeating-linear-gradient(
         -55deg,
         #f27405 0px,
-        #f27405 8px,
-        #181818 8px,
-        #181818 12.5px
+        #f27405 9px,
+        #181818 9px,
+        #181818 14px
       );
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 20px;
+      font-size: 26px;
+      letter-spacing: 0.5px;
       color: #fff;
-      text-shadow: 0 1px 3px #000, 0 0 6px #000;
+      text-shadow: 0 2px 4px #000, 0 0 8px #000;
       border: 2px solid #ffb347;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
       flex-shrink: 0;
     }
 
@@ -76,42 +136,42 @@
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 6px;
+      gap: 5px;
     }
 
     .header h1 {
-      font-size: 20px;
+      font-size: 17px;
       line-height: 1.2;
       letter-spacing: 0.2px;
     }
 
     .host-name {
-      font-size: 16px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #ffd394;
     }
 
     .sub-pill-wrap {
       text-align: center;
-      margin: 8px 0 10px;
+      margin: 8px 0 8px;
     }
 
     .sub-pill {
       display: inline-block;
       background: #ffb347;
       color: #14261c;
-      font-size: 11px;
+      font-size: 9.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
-      padding: 4px 12px;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
       border-radius: 99px;
       text-align: center;
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     .header p {
-      font-size: 13.5px;
+      font-size: 12px;
       color: #e4ede8;
     }
 
@@ -119,51 +179,50 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 16px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      border-radius: 14px;
+      padding: 15px 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
     }
 
     .inquiry-heading {
-      font-size: 16px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--forest-dark);
-      margin-bottom: 14px;
-      padding-bottom: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
 
     .field-group {
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     label.field-label {
       display: block;
-      font-size: 14px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--forest-dark);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .req { color: #d93025; }
 
     .hint {
-      font-size: 12px;
+      font-size: 10.5px;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       display: block;
     }
 
     input[type="text"],
     input[type="tel"],
-    input[type="date"],
     input[type="number"],
     textarea {
       width: 100%;
-      padding: 11px 12px;
-      font-size: 15px;
+      padding: 8px 10px;
+      font-size: 12.5px;
       border: 1.5px solid var(--border);
-      border-radius: 10px;
+      border-radius: 9px;
       background: #fff;
       color: var(--text);
       transition: border-color 0.2s;
@@ -178,17 +237,17 @@
     .parks-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
     }
 
     .park-chip {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 10px;
+      gap: 6px;
+      padding: 8px 8px;
       border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 13px;
+      border-radius: 9px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       background: #fcfdfb;
@@ -197,8 +256,8 @@
 
     .park-chip input {
       accent-color: var(--forest);
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       flex-shrink: 0;
     }
 
@@ -208,46 +267,99 @@
       color: var(--forest-dark);
     }
 
-    /* Date Slot Box */
+    /* Date Slot Box & DD/MM/YYYY Display Wrapper */
     .slot-box {
       background: #f7faf8;
       border: 1px solid #dce6e0;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
     }
 
     .slot-title {
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--forest);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .badge-opt {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
       color: var(--ochre);
       background: var(--ochre-light);
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 2px 6px;
+      border-radius: 5px;
     }
 
     .date-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .date-row span {
+    .date-row label.sub-date-lbl {
       display: block;
-      font-size: 11.5px;
+      font-size: 10.5px;
       color: var(--muted);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
       font-weight: 600;
+    }
+
+    .date-input-wrap {
+      position: relative;
+      width: 100%;
+      height: 38px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 9px;
+    }
+
+    .date-input-wrap:focus-within {
+      border-color: var(--forest);
+    }
+
+    .date-display-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      pointer-events: none;
+    }
+
+    .date-display-text.placeholder {
+      color: #8b9690;
+      font-weight: 400;
+    }
+
+    .cal-svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--forest);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    .date-input-wrap input[type="date"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      border: none;
+      margin: 0;
+      padding: 0;
     }
 
     /* Guest Age Rows */
@@ -255,145 +367,260 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .count-pill {
       background: var(--forest);
       color: #fff;
-      font-size: 12px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 99px;
     }
 
     .guest-row {
       display: grid;
-      grid-template-columns: 1fr 95px 36px;
-      gap: 8px;
+      grid-template-columns: 1fr 82px 32px;
+      gap: 6px;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .btn-remove {
-      height: 42px;
+      height: 36px;
       border: 1px solid #f1c8c5;
       background: #fff5f5;
       color: #c5221f;
-      border-radius: 10px;
-      font-size: 18px;
+      border-radius: 8px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .btn-add-guest {
       width: 100%;
-      padding: 10px;
+      padding: 8px;
       background: var(--ochre-light);
       color: var(--ochre);
       border: 1.5px dashed var(--ochre);
-      border-radius: 10px;
-      font-size: 14px;
+      border-radius: 9px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
-    /* Submit Button */
+    /* Submit Button & Fallback Link */
     .btn-submit {
       width: 100%;
-      padding: 15px;
+      padding: 12px;
       background: var(--whatsapp);
       color: #fff;
       border: none;
-      border-radius: 12px;
-      font-size: 16px;
+      border-radius: 10px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(30, 168, 81, 0.28);
-      margin-top: 6px;
+      box-shadow: 0 5px 14px rgba(30, 168, 81, 0.26);
+      margin-top: 4px;
     }
 
     .btn-submit:active {
       transform: scale(0.99);
     }
 
+    .wa-fallback-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      background: #eef9f2;
+      border: 1.5px solid var(--whatsapp);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .wa-fallback-box p {
+      font-size: 11px;
+      color: var(--forest-dark);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .wa-fallback-link {
+      display: inline-block;
+      padding: 7px 14px;
+      background: var(--forest);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
     .footer-note {
       text-align: center;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
-      margin-top: 14px;
+      margin-top: 12px;
     }
   </style>
 </head>
 <body>
 
 <div class="container">
+  <!-- Language Toggle -->
+  <div class="lang-bar">
+    <button type="button" class="lang-btn active" data-lang="en">English</button>
+    <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+    <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+  </div>
+
+  <!-- Banner -->
   <div class="header">
-    <div class="brand-row">
-      <div class="wv-badge">WV</div>
-      <div class="brand-title-line">
-        <h1>Wild Viderbha</h1>
-        <span class="host-name">| Rahul Gupta |</span>
+    <!-- 4 Golden Tiger Pugmarks near top beside name -->
+    <div class="paw-trail" aria-hidden="true">
+      <svg class="paw-svg paw-1" viewBox="0 0 64 64">
+        <ellipse cx="16" cy="22" rx="5.5" ry="8" transform="rotate(-18 16 22)"/>
+        <ellipse cx="27" cy="14" rx="5.5" ry="8.5" transform="rotate(-6 27 14)"/>
+        <ellipse cx="39" cy="14" rx="5.5" ry="8.5" transform="rotate(6 39 14)"/>
+        <ellipse cx="49" cy="22" rx="5.5" ry="8" transform="rotate(18 49 22)"/>
+        <path d="M20 42 C20 32, 44 32, 44 42 C46 49, 39 53, 32 51 C25 53, 18 49, 20 42 Z"/>
+      </svg>
+      <svg class="paw-svg paw-2" viewBox="0 0 64 64">
+        <ellipse cx="16" cy="22" rx="5.5" ry="8" transform="rotate(-18 16 22)"/>
+        <ellipse cx="27" cy="14" rx="5.5" ry="8.5" transform="rotate(-6 27 14)"/>
+        <ellipse cx="39" cy="14" rx="5.5" ry="8.5" transform="rotate(6 39 14)"/>
+        <ellipse cx="49" cy="22" rx="5.5" ry="8" transform="rotate(18 49 22)"/>
+        <path d="M20 42 C20 32, 44 32, 44 42 C46 49, 39 53, 32 51 C25 53, 18 49, 20 42 Z"/>
+      </svg>
+      <svg class="paw-svg paw-3" viewBox="0 0 64 64">
+        <ellipse cx="16" cy="22" rx="5.5" ry="8" transform="rotate(-18 16 22)"/>
+        <ellipse cx="27" cy="14" rx="5.5" ry="8.5" transform="rotate(-6 27 14)"/>
+        <ellipse cx="39" cy="14" rx="5.5" ry="8.5" transform="rotate(6 39 14)"/>
+        <ellipse cx="49" cy="22" rx="5.5" ry="8" transform="rotate(18 49 22)"/>
+        <path d="M20 42 C20 32, 44 32, 44 42 C46 49, 39 53, 32 51 C25 53, 18 49, 20 42 Z"/>
+      </svg>
+      <svg class="paw-svg paw-4" viewBox="0 0 64 64">
+        <ellipse cx="16" cy="22" rx="5.5" ry="8" transform="rotate(-18 16 22)"/>
+        <ellipse cx="27" cy="14" rx="5.5" ry="8.5" transform="rotate(-6 27 14)"/>
+        <ellipse cx="39" cy="14" rx="5.5" ry="8.5" transform="rotate(6 39 14)"/>
+        <ellipse cx="49" cy="22" rx="5.5" ry="8" transform="rotate(18 49 22)"/>
+        <path d="M20 42 C20 32, 44 32, 44 42 C46 49, 39 53, 32 51 C25 53, 18 49, 20 42 Z"/>
+      </svg>
+    </div>
+
+    <div class="header-content">
+      <div class="brand-row">
+        <div class="wv-badge">WV</div>
+        <div class="brand-title-line">
+          <h1 data-i18n="brandName">Wild Vidarbha</h1>
+          <span class="host-name" data-i18n="hostName">| Rahul Gupta |</span>
+        </div>
       </div>
+      <div class="sub-pill-wrap">
+        <span class="sub-pill" data-i18n="subPill">Jungle Safari Tour Packages | Photography | Adventures | Taxi Rentals</span>
+      </div>
+      <p data-i18n="headerLine1">Enter your safari inquiry details below :</p>
+      <p data-i18n="headerLine2">So I can check live gates &amp; your stay availability.!</p>
     </div>
-    <div class="sub-pill-wrap">
-      <span class="sub-pill">Jungle Safari Tour Packages | Photography | Adventures | Taxi Rentals</span>
-    </div>
-    <p>Enter your safari inquiry details below :</p>
-    <p>So I can check live gates &amp; your stay availability.!</p>
   </div>
 
   <form class="card" id="safariInquiry">
-    <div class="inquiry-heading">Safari Inquiry Details</div>
+    <div class="inquiry-heading" data-i18n="formHeading">Safari Inquiry Details</div>
 
     <!-- 1. Name -->
     <div class="field-group">
-      <label class="field-label" for="guestName">Full Name <span class="req">*</span></label>
-      <input type="text" id="guestName" placeholder="e.g., Rajesh Deshmukh" required />
+      <label class="field-label" for="guestName">
+        <span data-i18n="lblName">Full Name</span> <span class="req">*</span>
+      </label>
+      <input type="text" id="guestName" data-i18n-ph="phName" placeholder="e.g., Rajesh Deshmukh" required />
     </div>
 
     <!-- 2. Contact Number -->
     <div class="field-group">
-      <label class="field-label" for="guestPhone">Contact / WhatsApp Number <span class="req">*</span></label>
-      <input type="tel" id="guestPhone" placeholder="e.g., 98230XXXXX" required />
+      <label class="field-label" for="guestPhone">
+        <span data-i18n="lblPhone">Contact / WhatsApp Number</span> <span class="req">*</span>
+      </label>
+      <input type="tel" id="guestPhone" data-i18n-ph="phPhone" placeholder="e.g., 98230XXXXX" required />
     </div>
 
     <!-- 3. Parks -->
     <div class="field-group">
-      <label class="field-label">Preferred Jungle Reserve(s) <span class="req">*</span></label>
-      <span class="hint">Select one or more parks (or choose "Suggest Best Park")</span>
+      <label class="field-label">
+        <span data-i18n="lblParks">Preferred Jungle Reserve(s)</span> <span class="req">*</span>
+      </label>
+      <span class="hint" data-i18n="hintParks">Select one or more parks (or choose "Suggest Best Park")</span>
       <div class="parks-grid">
-        <label class="park-chip"><input type="checkbox" name="parks" value="Tadoba-Andhari"> Tadoba-Andhari</label>
-        <label class="park-chip"><input type="checkbox" name="parks" value="Tipeshwar"> Tipeshwar</label>
-        <label class="park-chip"><input type="checkbox" name="parks" value="Pench (Maharashtra)"> Pench (MH)</label>
-        <label class="park-chip"><input type="checkbox" name="parks" value="Pench (MP)"> Pench (MP)</label>
-        <label class="park-chip"><input type="checkbox" name="parks" value="Umred-Karhandla"> Umred-Karhandla</label>
-        <label class="park-chip"><input type="checkbox" name="parks" value="Melghat"> Melghat</label>
+        <label class="park-chip">
+          <input type="checkbox" name="parks" value="Tadoba-Andhari">
+          <span data-i18n="parkTadoba">Tadoba-Andhari</span>
+        </label>
+        <label class="park-chip">
+          <input type="checkbox" name="parks" value="Tipeshwar">
+          <span data-i18n="parkTipeshwar">Tipeshwar</span>
+        </label>
+        <label class="park-chip">
+          <input type="checkbox" name="parks" value="Pench (Maharashtra)">
+          <span data-i18n="parkPenchMH">Pench (MH)</span>
+        </label>
+        <label class="park-chip">
+          <input type="checkbox" name="parks" value="Pench (MP)">
+          <span data-i18n="parkPenchMP">Pench (MP)</span>
+        </label>
+        <label class="park-chip">
+          <input type="checkbox" name="parks" value="Umred-Karhandla">
+          <span data-i18n="parkUmred">Umred-Karhandla</span>
+        </label>
+        <label class="park-chip">
+          <input type="checkbox" name="parks" value="Melghat">
+          <span data-i18n="parkMelghat">Melghat</span>
+        </label>
         <label class="park-chip" style="grid-column: span 2;">
-          <input type="checkbox" name="parks" value="Not sure — Suggest best park"> Not sure — Please suggest the best park for our dates
+          <input type="checkbox" name="parks" value="Not sure — Suggest best park">
+          <span data-i18n="parkNotSure">Not sure — Please suggest the best park for our dates</span>
         </label>
       </div>
     </div>
 
-    <!-- 4. Two Date Slots -->
+    <!-- 4. Two Date Slots (DD/MM/YYYY) -->
     <div class="field-group">
-      <label class="field-label">Preferred Travel Dates <span class="req">*</span></label>
-      <span class="hint">Sharing two date options helps us secure core/best gates if your 1st choice is sold out.</span>
+      <label class="field-label">
+        <span data-i18n="lblDates">Preferred Travel Dates</span> <span class="req">*</span>
+      </label>
+      <span class="hint" data-i18n="hintDates">Sharing two date options helps us secure core/best gates if your 1st choice is sold out.</span>
 
       <!-- Slot 1 -->
       <div class="slot-box">
         <div class="slot-title">
-          <span>Date Slot 1 (1st Choice) <span class="req">*</span></span>
+          <span><span data-i18n="slot1Title">Date Slot 1 (1st Choice)</span> <span class="req">*</span></span>
         </div>
         <div class="date-row">
           <div>
-            <span>Check-in / From</span>
-            <input type="date" id="slot1From" required />
+            <label class="sub-date-lbl" data-i18n="lblCheckIn">Check-in / From</label>
+            <div class="date-input-wrap">
+              <span class="date-display-text placeholder" id="disp_slot1From">DD/MM/YYYY</span>
+              <svg class="cal-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <input type="date" id="slot1From" required />
+            </div>
           </div>
           <div>
-            <span>Check-out / To</span>
-            <input type="date" id="slot1To" required />
+            <label class="sub-date-lbl" data-i18n="lblCheckOut">Check-out / To</label>
+            <div class="date-input-wrap">
+              <span class="date-display-text placeholder" id="disp_slot1To">DD/MM/YYYY</span>
+              <svg class="cal-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <input type="date" id="slot1To" required />
+            </div>
           </div>
         </div>
       </div>
@@ -401,17 +628,35 @@
       <!-- Slot 2 -->
       <div class="slot-box" style="margin-bottom: 0;">
         <div class="slot-title">
-          <span>Date Slot 2 (Backup Choice)</span>
-          <span class="badge-opt">Recommended</span>
+          <span data-i18n="slot2Title">Date Slot 2 (Backup Choice)</span>
+          <span class="badge-opt" data-i18n="badgeOpt">Recommended</span>
         </div>
         <div class="date-row">
           <div>
-            <span>Check-in / From</span>
-            <input type="date" id="slot2From" />
+            <label class="sub-date-lbl" data-i18n="lblCheckIn">Check-in / From</label>
+            <div class="date-input-wrap">
+              <span class="date-display-text placeholder" id="disp_slot2From">DD/MM/YYYY</span>
+              <svg class="cal-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <input type="date" id="slot2From" />
+            </div>
           </div>
           <div>
-            <span>Check-out / To</span>
-            <input type="date" id="slot2To" />
+            <label class="sub-date-lbl" data-i18n="lblCheckOut">Check-out / To</label>
+            <div class="date-input-wrap">
+              <span class="date-display-text placeholder" id="disp_slot2To">DD/MM/YYYY</span>
+              <svg class="cal-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <input type="date" id="slot2To" />
+            </div>
           </div>
         </div>
       </div>
@@ -420,42 +665,226 @@
     <!-- 5. Number of People & Ages -->
     <div class="field-group">
       <div class="guests-header">
-        <label class="field-label" style="margin-bottom:0;">Guests &amp; Age of Each Person <span class="req">*</span></label>
+        <label class="field-label" style="margin-bottom:0;">
+          <span data-i18n="lblGuests">Guests &amp; Age of Each Person</span> <span class="req">*</span>
+        </label>
         <span class="count-pill" id="totalGuestsBadge">Total: 2 Guests</span>
       </div>
-      <span class="hint">Exact ages are required for forest permit rules &amp; child exemptions.</span>
+      <span class="hint" data-i18n="hintGuests">Exact ages are required for forest permit rules &amp; child exemptions.</span>
 
       <div id="guestList"></div>
 
-      <button type="button" class="btn-add-guest" id="addGuestBtn">+ Add Another Person</button>
+      <button type="button" class="btn-add-guest" id="addGuestBtn" data-i18n="btnAddGuest">+ Add Another Person</button>
     </div>
 
     <!-- Optional Note -->
     <div class="field-group">
-      <label class="field-label" for="notes">Special Requests (Optional)</label>
-      <textarea id="notes" rows="2" placeholder="e.g., Need Nagpur pickup, photography Gypsy, 4 safaris, preferred resort tier..."></textarea>
+      <label class="field-label" for="notes" data-i18n="lblNotes">Special Requests (Optional)</label>
+      <textarea id="notes" rows="2" data-i18n-ph="phNotes" placeholder="e.g., Need Nagpur pickup, photography Gypsy, 4 safaris, preferred resort tier..."></textarea>
     </div>
 
-    <button type="submit" class="btn-submit">Send Inquiry on WhatsApp →</button>
+    <button type="submit" class="btn-submit" data-i18n="btnSubmit">Send Inquiry on WhatsApp →</button>
+
+    <div class="wa-fallback-box" id="waFallbackBox">
+      <p>If WhatsApp didn't open automatically, tap below:</p>
+      <a href="#" id="waFallbackLink" class="wa-fallback-link" target="_top" rel="noopener">Open WhatsApp Chat →</a>
+    </div>
   </form>
 
-  <p class="footer-note">12+ Years of Experience | Rahul Gupta | +91 9890000137</p>
+  <p class="footer-note" data-i18n="footerNote">12+ Years of Experience | Rahul Gupta | +91 9890000137</p>
 </div>
 
 <script>
   const OWNER_WHATSAPP_NUMBER = "919890000137";
+  let currentLang = "en";
+
+  const i18n = {
+    en: {
+      brandName: "Wild Vidarbha",
+      hostName: "| Rahul Gupta |",
+      subPill: "Jungle Safari Tour Packages | Photography | Adventures | Taxi Rentals",
+      headerLine1: "Enter your safari inquiry details below :",
+      headerLine2: "So I can check live gates & your stay availability.!",
+      formHeading: "Safari Inquiry Details",
+      lblName: "Full Name",
+      phName: "e.g., Rajesh Deshmukh",
+      lblPhone: "Contact / WhatsApp Number",
+      phPhone: "e.g., 98230XXXXX",
+      lblParks: "Preferred Jungle Reserve(s)",
+      hintParks: "Select one or more parks (or choose \"Suggest Best Park\")",
+      parkTadoba: "Tadoba-Andhari",
+      parkTipeshwar: "Tipeshwar",
+      parkPenchMH: "Pench (MH)",
+      parkPenchMP: "Pench (MP)",
+      parkUmred: "Umred-Karhandla",
+      parkMelghat: "Melghat",
+      parkNotSure: "Not sure — Please suggest the best park for our dates",
+      lblDates: "Preferred Travel Dates",
+      hintDates: "Sharing two date options helps us secure core/best gates if your 1st choice is sold out.",
+      slot1Title: "Date Slot 1 (1st Choice)",
+      slot2Title: "Date Slot 2 (Backup Choice)",
+      badgeOpt: "Recommended",
+      lblCheckIn: "Check-in / From",
+      lblCheckOut: "Check-out / To",
+      lblGuests: "Guests & Age of Each Person",
+      hintGuests: "Exact ages are required for forest permit rules & child exemptions.",
+      btnAddGuest: "+ Add Another Person",
+      guestPrefix: "Guest",
+      phGuestLabel: "Name / Label",
+      phAge: "Age (yrs)",
+      totalGuests: (n) => `Total: ${n} ${n === 1 ? "Guest" : "Guests"}`,
+      lblNotes: "Special Requests (Optional)",
+      phNotes: "e.g., Need Nagpur pickup, photography Gypsy, 4 safaris, preferred resort tier...",
+      btnSubmit: "Send Inquiry on WhatsApp →",
+      footerNote: "12+ Years of Experience | Rahul Gupta | +91 9890000137",
+      alertPark: "Please select at least one jungle reserve (or 'Not sure')."
+    },
+    mr: {
+      brandName: "वाईल्ड विदर्भ",
+      hostName: "| राहुल गुप्ता |",
+      subPill: "जंगल सफारी टूर पॅकेजेस | फोटोग्राफी | ॲडव्हेंचर | टॅक्सी भाड्याने",
+      headerLine1: "तुमच्या सफारी चौकशीचा तपशील खाली भरा :",
+      headerLine2: "जेणेकरून मी लाईव्ह गेट्स आणि मुक्कामाची उपलब्धता तपासू शकेन.!",
+      formHeading: "सफारी चौकशी तपशील",
+      lblName: "पूर्ण नाव",
+      phName: "उदा., राजेश देशमुख",
+      lblPhone: "संपर्क / व्हॉट्सॲप नंबर",
+      phPhone: "उदा., 98230XXXXX",
+      lblParks: "पसंतीचे जंगल अभयारण्य",
+      hintParks: "एक किंवा अधिक पार्क निवडा (किंवा 'सर्वोत्तम पार्क सुचवा' निवडा)",
+      parkTadoba: "ताडोबा-अंधारी",
+      parkTipeshwar: "टिपेश्वर",
+      parkPenchMH: "पेंच (महाराष्ट्र)",
+      parkPenchMP: "पेंच (मध्य प्रदेश)",
+      parkUmred: "उमरेड-कऱ्हांडला",
+      parkMelghat: "मेळघाट",
+      parkNotSure: "निश्चित नाही — कृपया आमच्या तारखांसाठी सर्वोत्तम पार्क सुचवा",
+      lblDates: "प्रवासाच्या पसंतीच्या तारखा",
+      hintDates: "दोन तारखांचे पर्याय दिल्यास पहिली तारीख फुल्ल असल्यास कोअर/चांगले गेट्स मिळण्यास मदत होते.",
+      slot1Title: "तारीख पर्याय १ (पहिली पसंती)",
+      slot2Title: "तारीख पर्याय २ (दुसरा पर्याय)",
+      badgeOpt: "शिफारस केलेले",
+      lblCheckIn: "चेक-इन / पासून",
+      lblCheckOut: "चेक-आउट / पर्यंत",
+      lblGuests: "पाहुण्यांची संख्या आणि प्रत्येकाचे वय",
+      hintGuests: "वन विभागाच्या परमिट नियमांसाठी व मुलांच्या सवलतीसाठी अचूक वय आवश्यक आहे.",
+      btnAddGuest: "+ आणखी व्यक्ती जोडा",
+      guestPrefix: "पाहुणा",
+      phGuestLabel: "नाव / तपशील",
+      phAge: "वय (वर्षे)",
+      totalGuests: (n) => `एकूण: ${n} पाहुणे`,
+      lblNotes: "विशेष विनंती (ऐच्छिक)",
+      phNotes: "उदा., नागपूर पिकअप हवे, फोटोग्राफी जिप्सी, ४ सफारी, रिसॉर्ट पसंती...",
+      btnSubmit: "व्हॉट्सॲपवर चौकशी पाठवा →",
+      footerNote: "१२+ वर्षांचा अनुभव | राहुल गुप्ता | +91 9890000137",
+      alertPark: "कृपया किमान एक जंगल अभयारण्य निवडा (किंवा 'निश्चित नाही' निवडा)."
+    },
+    hi: {
+      brandName: "वाइल्ड विदर्भ",
+      hostName: "| राहुल गुप्ता |",
+      subPill: "जंगल सफारी टूर पैकेज | फोटोग्राफी | एडवेंचर | टैक्सी रेंटल",
+      headerLine1: "नीचे अपनी सफारी पूछताछ का विवरण भरें :",
+      headerLine2: "ताकि मैं लाइव गेट्स और स्टे की उपलब्धता जांच सकूं.!",
+      formHeading: "सफारी पूछताछ विवरण",
+      lblName: "पूरा नाम",
+      phName: "उदा., राजेश देशमुख",
+      lblPhone: "संपर्क / व्हाट्सएप नंबर",
+      phPhone: "उदा., 98230XXXXX",
+      lblParks: "पसंदीदा जंगल अभयारण्य",
+      hintParks: "एक या अधिक पार्क चुनें (या 'सर्वश्रेष्ठ पार्क सुझाएं' चुनें)",
+      parkTadoba: "ताडोबा-अंधारी",
+      parkTipeshwar: "टिपेश्वर",
+      parkPenchMH: "पेंच (महाराष्ट्र)",
+      parkPenchMP: "पेंच (मध्य प्रदेश)",
+      parkUmred: "उमरेड-करहांडला",
+      parkMelghat: "मेलघाट",
+      parkNotSure: "तय नहीं — कृपया हमारी तारीखों के लिए सबसे अच्छा पार्क सुझाएं",
+      lblDates: "यात्रा की पसंदीदा तारीखें",
+      hintDates: "दो तारीखों के विकल्प देने से पहली तारीख फुल होने पर कोर/बेहतर गेट्स बुक करने में मदद मिलती है।",
+      slot1Title: "तारीख विकल्प 1 (पहली पसंद)",
+      slot2Title: "तारीख विकल्प 2 (बैकअप विकल्प)",
+      badgeOpt: "अनुशंसित",
+      lblCheckIn: "चेक-इन / से",
+      lblCheckOut: "चेक-आउट / तक",
+      lblGuests: "मेहमानों की संख्या और प्रत्येक की उम्र",
+      hintGuests: "वन विभाग के परमिट नियमों और बच्चों की छूट के लिए सही उम्र आवश्यक है।",
+      btnAddGuest: "+ एक और व्यक्ति जोड़ें",
+      guestPrefix: "मेहमान",
+      phGuestLabel: "नाम / विवरण",
+      phAge: "उम्र (वर्ष)",
+      totalGuests: (n) => `कुल: ${n} मेहमान`,
+      lblNotes: "विशेष अनुरोध (वैकल्पिक)",
+      phNotes: "उदा., नागपुर पिकअप चाहिए, फोटोग्राफी जिप्सी, 4 सफारी, पसंदीदा रिसॉर्ट...",
+      btnSubmit: "व्हाट्सएप पर पूछताछ भेजें →",
+      footerNote: "12+ वर्षों का अनुभव | राहुल गुप्ता | +91 9890000137",
+      alertPark: "कृपया कम से कम एक जंगल अभयारण्य चुनें (या 'तय नहीं' चुनें)।"
+    }
+  };
+
+  /* Format YYYY-MM-DD to DD/MM/YYYY */
+  function formatDDMMYYYY(dateStr) {
+    if (!dateStr) return "";
+    const [y, m, d] = dateStr.split("-");
+    return `${d}/${m}/${y}`;
+  }
+
+  /* Bind all 4 date inputs to DD/MM/YYYY visible display */
+  ["slot1From", "slot1To", "slot2From", "slot2To"].forEach((id) => {
+    const inputEl = document.getElementById(id);
+    const dispEl = document.getElementById(`disp_${id}`);
+
+    function syncDateDisplay() {
+      if (inputEl.value) {
+        dispEl.textContent = formatDDMMYYYY(inputEl.value);
+        dispEl.classList.remove("placeholder");
+      } else {
+        dispEl.textContent = "DD/MM/YYYY";
+        dispEl.classList.add("placeholder");
+      }
+    }
+
+    inputEl.addEventListener("change", syncDateDisplay);
+    inputEl.addEventListener("input", syncDateDisplay);
+  });
+
+  /* Auto-link Check-in -> Check-out minimum date */
+  document.getElementById("slot1From").addEventListener("change", function () {
+    const toEl = document.getElementById("slot1To");
+    if (this.value) {
+      toEl.min = this.value;
+      if (toEl.value && toEl.value < this.value) {
+        toEl.value = this.value;
+        toEl.dispatchEvent(new Event("change"));
+      }
+    }
+  });
+
+  document.getElementById("slot2From").addEventListener("change", function () {
+    const toEl = document.getElementById("slot2To");
+    if (this.value) {
+      toEl.min = this.value;
+      if (toEl.value && toEl.value < this.value) {
+        toEl.value = this.value;
+        toEl.dispatchEvent(new Event("change"));
+      }
+    }
+  });
 
   const guestListEl = document.getElementById("guestList");
   const totalGuestsBadge = document.getElementById("totalGuestsBadge");
   const addGuestBtn = document.getElementById("addGuestBtn");
 
   function updateGuestCount() {
+    const t = i18n[currentLang];
     const rows = guestListEl.querySelectorAll(".guest-row").length;
-    totalGuestsBadge.textContent = `Total: ${rows} ${rows === 1 ? "Guest" : "Guests"}`;
+    totalGuestsBadge.textContent = t.totalGuests(rows);
     guestListEl.querySelectorAll(".guest-row").forEach((row, idx) => {
       const labelInput = row.querySelector(".guest-label-input");
+      const ageInput = row.querySelector(".guest-age-input");
+      labelInput.placeholder = t.phGuestLabel;
+      ageInput.placeholder = t.phAge;
       if (!labelInput.value || labelInput.dataset.auto === "true") {
-        labelInput.value = `Guest ${idx + 1}`;
+        labelInput.value = `${t.guestPrefix} ${idx + 1}`;
         labelInput.dataset.auto = "true";
       }
       const rmBtn = row.querySelector(".btn-remove");
@@ -464,12 +893,13 @@
   }
 
   function addGuestRow(defaultAge = "") {
+    const t = i18n[currentLang];
     const idx = guestListEl.querySelectorAll(".guest-row").length + 1;
     const row = document.createElement("div");
     row.className = "guest-row";
     row.innerHTML = `
-      <input type="text" class="guest-label-input" value="Guest ${idx}" data-auto="true" placeholder="Name / Label" />
-      <input type="number" class="guest-age-input" min="0" max="105" value="${defaultAge}" placeholder="Age (yrs)" required />
+      <input type="text" class="guest-label-input" value="${t.guestPrefix} ${idx}" data-auto="true" placeholder="${t.phGuestLabel}" />
+      <input type="number" class="guest-age-input" min="0" max="105" value="${defaultAge}" placeholder="${t.phAge}" required />
       <button type="button" class="btn-remove" title="Remove">×</button>
     `;
 
@@ -487,21 +917,40 @@
     updateGuestCount();
   }
 
+  function applyLanguage(lang) {
+    currentLang = lang;
+    const t = i18n[lang];
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lang === lang);
+    });
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (t[key]) el.textContent = t[key];
+    });
+
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-ph");
+      if (t[key]) el.placeholder = t[key];
+    });
+
+    updateGuestCount();
+  }
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+  });
+
   // Start with 2 default guest rows
   addGuestRow();
   addGuestRow();
-
   addGuestBtn.addEventListener("click", () => addGuestRow());
-
-  function formatDate(dateStr) {
-    if (!dateStr) return "";
-    const [y, m, d] = dateStr.split("-");
-    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    return `${d} ${months[parseInt(m, 10) - 1]} ${y}`;
-  }
 
   document.getElementById("safariInquiry").addEventListener("submit", function (e) {
     e.preventDefault();
+    const t = i18n[currentLang];
 
     const name = document.getElementById("guestName").value.trim();
     const phone = document.getElementById("guestPhone").value.trim();
@@ -510,26 +959,26 @@
       .map(cb => cb.value);
 
     if (selectedParks.length === 0) {
-      alert("Please select at least one jungle reserve (or 'Not sure').");
+      alert(t.alertPark);
       return;
     }
 
-    const s1From = formatDate(document.getElementById("slot1From").value);
-    const s1To = formatDate(document.getElementById("slot1To").value);
-    const s2From = formatDate(document.getElementById("slot2From").value);
-    const s2To = formatDate(document.getElementById("slot2To").value);
+    const s1From = formatDDMMYYYY(document.getElementById("slot1From").value);
+    const s1To = formatDDMMYYYY(document.getElementById("slot1To").value);
+    const s2From = formatDDMMYYYY(document.getElementById("slot2From").value);
+    const s2To = formatDDMMYYYY(document.getElementById("slot2To").value);
 
     const guestRows = guestListEl.querySelectorAll(".guest-row");
     const guestDetails = [];
     guestRows.forEach((row, i) => {
-      const gLabel = row.querySelector(".guest-label-input").value.trim() || `Guest ${i + 1}`;
+      const gLabel = row.querySelector(".guest-label-input").value.trim() || `${t.guestPrefix} ${i + 1}`;
       const gAge = row.querySelector(".guest-age-input").value.trim();
       guestDetails.push(`• ${gLabel}: ${gAge} yrs`);
     });
 
     const notes = document.getElementById("notes").value.trim();
 
-    let msg = `*Wild Viderbha — New Safari Inquiry* 🐅\n\n`;
+    let msg = `*Wild Vidarbha — New Safari Inquiry* 🐅\n\n`;
     msg += `*Name:* ${name}\n`;
     msg += `*Contact:* ${phone}\n`;
     msg += `*Park(s):* ${selectedParks.join(", ")}\n\n`;
@@ -544,8 +993,14 @@
 
     msg += `\nPlease share safari gate & stay availability.`;
 
-    const waUrl = `https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-    window.open(waUrl, "_blank");
+    const waUrl = `https://api.whatsapp.com/send?phone=${OWNER_WHATSAPP_NUMBER}&text=${encodeURIComponent(msg)}`;
+
+    const fallbackBox = document.getElementById("waFallbackBox");
+    const fallbackLink = document.getElementById("waFallbackLink");
+    fallbackLink.href = waUrl;
+    fallbackBox.style.display = "block";
+
+    window.location.href = waUrl;
   });
 </script>
 
