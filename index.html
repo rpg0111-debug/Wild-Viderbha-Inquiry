@@ -879,14 +879,13 @@
     return `${d}/${m}/${y}`;
   }
 
-  /* Format YYYY-MM-DD to D Mon YYYY (e.g., 10 Feb 2017) for WhatsApp message */
+  /* Format YYYY-MM-DD to DD Mon YYYY (e.g., 01 Jan 2027) for WhatsApp message */
   function formatWhatsAppDate(dateStr) {
     if (!dateStr) return "";
     const [y, m, d] = dateStr.split("-");
     const monthIndex = parseInt(m, 10) - 1;
-    const dayNum = parseInt(d, 10);
     const monthShort = MONTHS_SHORT[monthIndex] || m;
-    return `${dayNum} ${monthShort} ${y}`;
+    return `${d} ${monthShort} ${y}`;
   }
 
   /* Bind all 4 date inputs to DD/MM/YYYY visible display */
