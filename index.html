@@ -870,11 +870,23 @@
     }
   };
 
-  /* Format YYYY-MM-DD to DD/MM/YYYY */
+  const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  /* Format YYYY-MM-DD to DD/MM/YYYY for on-screen display */
   function formatDDMMYYYY(dateStr) {
     if (!dateStr) return "";
     const [y, m, d] = dateStr.split("-");
     return `${d}/${m}/${y}`;
+  }
+
+  /* Format YYYY-MM-DD to D Mon YYYY (e.g., 10 Feb 2017) for WhatsApp message */
+  function formatWhatsAppDate(dateStr) {
+    if (!dateStr) return "";
+    const [y, m, d] = dateStr.split("-");
+    const monthIndex = parseInt(m, 10) - 1;
+    const dayNum = parseInt(d, 10);
+    const monthShort = MONTHS_SHORT[monthIndex] || m;
+    return `${dayNum} ${monthShort} ${y}`;
   }
 
   /* Bind all 4 date inputs to DD/MM/YYYY visible display */
@@ -1012,10 +1024,10 @@
       return;
     }
 
-    const s1From = formatDDMMYYYY(document.getElementById("slot1From").value);
-    const s1To = formatDDMMYYYY(document.getElementById("slot1To").value);
-    const s2From = formatDDMMYYYY(document.getElementById("slot2From").value);
-    const s2To = formatDDMMYYYY(document.getElementById("slot2To").value);
+    const s1From = formatWhatsAppDate(document.getElementById("slot1From").value);
+    const s1To = formatWhatsAppDate(document.getElementById("slot1To").value);
+    const s2From = formatWhatsAppDate(document.getElementById("slot2From").value);
+    const s2To = formatWhatsAppDate(document.getElementById("slot2To").value);
 
     const guestRows = guestListEl.querySelectorAll(".guest-row");
     const guestDetails = [];
