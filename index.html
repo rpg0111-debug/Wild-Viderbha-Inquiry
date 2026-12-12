@@ -67,12 +67,12 @@
       background: linear-gradient(135deg, var(--forest), var(--forest-dark));
       color: #fff;
       border-radius: 14px;
-      padding: 42px 15px 16px;
+      padding: 46px 15px 16px;
       margin-bottom: 14px;
       box-shadow: 0 6px 16px rgba(20, 69, 47, 0.16);
     }
 
-    /* Continuous Full-Width Left-to-Right Organic Tiger Pugmarks Trail */
+    /* Continuous Full-Width Left-to-Right Outline Tiger Pugmarks Trail */
     .paw-trail {
       position: absolute;
       inset: 0;
@@ -83,27 +83,31 @@
 
     .paw-svg {
       position: absolute;
-      width: 26px;
-      height: 26px;
-      fill: #ffc15e;
-      opacity: 0.72;
+      width: 30px;
+      height: 28px;
+      fill: none;
+      stroke: #ffc15e;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.85;
       filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
     }
 
-    .paw-1  { top: 10px; left: 10px;  transform: rotate(-4deg); }
-    .paw-2  { top: 18px; left: 42px;  transform: scaleY(-1) rotate(-4deg); }
+    .paw-1  { top: 10px; left: 8px;   transform: rotate(-4deg); }
+    .paw-2  { top: 18px; left: 41px;  transform: scaleY(-1) rotate(-4deg); }
     .paw-3  { top: 10px; left: 74px;  transform: rotate(-4deg); }
-    .paw-4  { top: 18px; left: 106px; transform: scaleY(-1) rotate(-4deg); }
-    .paw-5  { top: 10px; left: 138px; transform: rotate(-4deg); }
-    .paw-6  { top: 18px; left: 170px; transform: scaleY(-1) rotate(-4deg); }
-    .paw-7  { top: 10px; left: 202px; transform: rotate(-4deg); }
-    .paw-8  { top: 18px; left: 234px; transform: scaleY(-1) rotate(-4deg); }
-    .paw-9  { top: 10px; left: 266px; transform: rotate(-4deg); }
-    .paw-10 { top: 18px; left: 298px; transform: scaleY(-1) rotate(-4deg); }
-    .paw-11 { top: 10px; left: 330px; transform: rotate(-4deg); }
-    .paw-12 { top: 18px; left: 362px; transform: scaleY(-1) rotate(-4deg); }
-    .paw-13 { top: 10px; left: 394px; transform: rotate(-4deg); }
-    .paw-14 { top: 18px; left: 426px; transform: scaleY(-1) rotate(-4deg); }
+    .paw-4  { top: 18px; left: 107px; transform: scaleY(-1) rotate(-4deg); }
+    .paw-5  { top: 10px; left: 140px; transform: rotate(-4deg); }
+    .paw-6  { top: 18px; left: 173px; transform: scaleY(-1) rotate(-4deg); }
+    .paw-7  { top: 10px; left: 206px; transform: rotate(-4deg); }
+    .paw-8  { top: 18px; left: 239px; transform: scaleY(-1) rotate(-4deg); }
+    .paw-9  { top: 10px; left: 272px; transform: rotate(-4deg); }
+    .paw-10 { top: 18px; left: 305px; transform: scaleY(-1) rotate(-4deg); }
+    .paw-11 { top: 10px; left: 338px; transform: rotate(-4deg); }
+    .paw-12 { top: 18px; left: 371px; transform: scaleY(-1) rotate(-4deg); }
+    .paw-13 { top: 10px; left: 404px; transform: rotate(-4deg); }
+    .paw-14 { top: 18px; left: 437px; transform: scaleY(-1) rotate(-4deg); }
 
     .header-content {
       position: relative;
@@ -502,33 +506,37 @@
 
   <!-- Banner -->
   <div class="header">
-    <!-- Continuous Full-Width Left-to-Right Organic Tiger Pugmark Trail (4 Toes + Kidney Pad) -->
-    <div class="paw-trail" aria-hidden="true">
-      <svg style="display:none">
-        <symbol id="tiger-pug" viewBox="0 0 80 84">
-          <!-- Kidney/bean-shaped main plantar pad with concave back arch -->
-          <path d="M12 20 C24 14, 42 26, 44 42 C46 58, 28 70, 14 66 C4 63, 6 52, 10 43 C13 35, 3 24, 12 20 Z"/>
-          <!-- 4 plump rounded oval toe pads fanning around the front arc -->
-          <ellipse cx="42" cy="14" rx="8.5" ry="6.5" transform="rotate(-22 42 14)"/>
-          <ellipse cx="61" cy="30" rx="9" ry="6.8" transform="rotate(-6 61 30)"/>
-          <ellipse cx="61" cy="53" rx="9" ry="6.8" transform="rotate(8 61 53)"/>
-          <ellipse cx="43" cy="70" rx="8.5" ry="6.5" transform="rotate(24 43 70)"/>
+    <!-- Hidden SVG Symbol Definition (Spaced-Out Elongated 4-Toe Tiger Pugmark) -->
+    <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+      <defs>
+        <symbol id="tiger-pugmark" viewBox="0 0 118 106">
+          <!-- Kidney/bean-shaped main plantar pad with smooth concave back curve -->
+          <path d="M12 24 C26 16, 44 26, 47 36 C51 44, 55 48, 55 55 C55 64, 48 68, 44 74 C38 82, 22 90, 12 82 C6 76, 8 64, 9 53 C10 42, 4 30, 12 24 Z"/>
+          <!-- 4 elongated oval toe pads spaced cleanly away from the main plantar pad -->
+          <ellipse cx="64" cy="15" rx="13.5" ry="7.2" transform="rotate(-24 64 15)"/>
+          <ellipse cx="90" cy="37" rx="14.5" ry="7.5" transform="rotate(-7 90 37)"/>
+          <ellipse cx="90" cy="68" rx="14.5" ry="7.5" transform="rotate(8 90 68)"/>
+          <ellipse cx="65" cy="91" rx="13.5" ry="7.2" transform="rotate(24 65 91)"/>
         </symbol>
-      </svg>
-      <svg class="paw-svg paw-1"><use href="#tiger-pug"/></svg>
-      <svg class="paw-svg paw-2"><use href="#tiger-pug"/></svg>
-      <svg class="paw-svg paw-3"><use href="#tiger-pug"/></svg>
-      <svg class="paw-svg paw-4"><use href="#tiger-pug"/></svg>
-      <svg class="paw-svg paw-5"><use href="#tiger-pug"/></svg>
-      <svg class="paw-svg paw-6"><use href="#tiger-pug"/></svg>
-      <svg class="paw-svg paw-7"><use href="#tiger-pug"/></svg>
-      <svg class="paw-svg paw-8"><use href="#tiger-pug"/></svg>
-      <svg class="paw-svg paw-9"><use href="#tiger-pug"/></svg>
-      <svg class="paw-svg paw-10"><use href="#tiger-pug"/></svg>
-      <svg class="paw-svg paw-11"><use href="#tiger-pug"/></svg>
-      <svg class="paw-svg paw-12"><use href="#tiger-pug"/></svg>
-      <svg class="paw-svg paw-13"><use href="#tiger-pug"/></svg>
-      <svg class="paw-svg paw-14"><use href="#tiger-pug"/></svg>
+      </defs>
+    </svg>
+
+    <!-- Continuous Full-Width Left-to-Right Outline Tiger Pugmarks Trail -->
+    <div class="paw-trail" aria-hidden="true">
+      <svg class="paw-svg paw-1"><use href="#tiger-pugmark"/></svg>
+      <svg class="paw-svg paw-2"><use href="#tiger-pugmark"/></svg>
+      <svg class="paw-svg paw-3"><use href="#tiger-pugmark"/></svg>
+      <svg class="paw-svg paw-4"><use href="#tiger-pugmark"/></svg>
+      <svg class="paw-svg paw-5"><use href="#tiger-pugmark"/></svg>
+      <svg class="paw-svg paw-6"><use href="#tiger-pugmark"/></svg>
+      <svg class="paw-svg paw-7"><use href="#tiger-pugmark"/></svg>
+      <svg class="paw-svg paw-8"><use href="#tiger-pugmark"/></svg>
+      <svg class="paw-svg paw-9"><use href="#tiger-pugmark"/></svg>
+      <svg class="paw-svg paw-10"><use href="#tiger-pugmark"/></svg>
+      <svg class="paw-svg paw-11"><use href="#tiger-pugmark"/></svg>
+      <svg class="paw-svg paw-12"><use href="#tiger-pugmark"/></svg>
+      <svg class="paw-svg paw-13"><use href="#tiger-pugmark"/></svg>
+      <svg class="paw-svg paw-14"><use href="#tiger-pugmark"/></svg>
     </div>
 
     <div class="header-content">
