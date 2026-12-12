@@ -67,7 +67,7 @@
       background: linear-gradient(135deg, var(--forest), var(--forest-dark));
       color: #fff;
       border-radius: 14px;
-      padding: 46px 15px 16px;
+      padding: 46px 12px 16px;
       margin-bottom: 14px;
       box-shadow: 0 6px 16px rgba(20, 69, 47, 0.16);
     }
@@ -117,65 +117,63 @@
     .brand-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 8px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
-    /* Larger WV Logo Badge */
+    /* Hexagon WV Logo Badge */
     .wv-badge {
-      width: 68px;
-      height: 68px;
-      border-radius: 15px;
-      background: repeating-linear-gradient(
-        -55deg,
-        #f27405 0px,
-        #f27405 9px,
-        #181818 9px,
-        #181818 14px
-      );
+      width: 82px;
+      height: 86px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 26px;
-      letter-spacing: 0.5px;
-      color: #fff;
-      text-shadow: 0 2px 4px #000, 0 0 8px #000;
-      border: 2px solid #ffb347;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
       flex-shrink: 0;
+    }
+
+    .wv-badge svg {
+      width: 82px;
+      height: 86px;
+      display: block;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
     }
 
     .brand-text-col {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 5px;
+      min-width: 0;
+      flex: 1;
     }
 
     .brand-title-line {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: baseline;
       gap: 5px;
+      white-space: nowrap;
     }
 
     .header h1 {
-      font-size: 17px;
-      line-height: 1.2;
-      letter-spacing: 0.2px;
+      font-size: clamp(16px, 4.8vw, 20.5px);
+      line-height: 1.15;
+      letter-spacing: 0.1px;
+      font-weight: 800;
     }
 
     .host-name {
-      font-size: 13.5px;
+      font-size: clamp(12px, 3.6vw, 14px);
       font-weight: 700;
       color: #ffd394;
     }
 
     .exp-subtitle {
-      font-size: 11.5px;
+      font-size: clamp(10.5px, 3.1vw, 12px);
       font-weight: 700;
       color: #bfe3cd;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.15px;
+      line-height: 1.25;
+      white-space: nowrap;
     }
 
     .sub-pill-wrap {
@@ -510,9 +508,7 @@
     <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
       <defs>
         <symbol id="tiger-pugmark" viewBox="0 0 118 106">
-          <!-- Kidney/bean-shaped main plantar pad with smooth concave back curve -->
           <path d="M12 24 C26 16, 44 26, 47 36 C51 44, 55 48, 55 55 C55 64, 48 68, 44 74 C38 82, 22 90, 12 82 C6 76, 8 64, 9 53 C10 42, 4 30, 12 24 Z"/>
-          <!-- 4 elongated oval toe pads spaced cleanly away from the main plantar pad -->
           <ellipse cx="64" cy="15" rx="13.5" ry="7.2" transform="rotate(-24 64 15)"/>
           <ellipse cx="90" cy="37" rx="14.5" ry="7.5" transform="rotate(-7 90 37)"/>
           <ellipse cx="90" cy="68" rx="14.5" ry="7.5" transform="rotate(8 90 68)"/>
@@ -541,13 +537,31 @@
 
     <div class="header-content">
       <div class="brand-row">
-        <div class="wv-badge">WV</div>
+        <div class="wv-badge" aria-hidden="true">
+          <svg viewBox="3 1 94 98">
+            <defs>
+              <clipPath id="wvHexClip">
+                <polygon points="50,4 93,27 93,73 50,96 7,73 7,27" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#wvHexClip)">
+              <rect x="0" y="0" width="100" height="100" fill="#f27405" />
+              <path d="M12 0 Q24 50 6 100 L20 100 Q38 50 26 0 Z" fill="#181818" />
+              <path d="M38 0 Q52 50 32 100 L46 100 Q66 50 52 0 Z" fill="#181818" />
+              <path d="M64 0 Q78 50 58 100 L72 100 Q92 50 78 0 Z" fill="#181818" />
+              <path d="M88 0 Q98 50 84 100 L98 100 Q108 50 98 0 Z" fill="#181818" />
+            </g>
+            <polygon points="50,4 93,27 93,73 50,96 7,73 7,27" fill="none" stroke="#181818" stroke-width="5" stroke-linejoin="round" />
+            <polygon points="50,9 88,30 88,70 50,91 12,70 12,30" fill="none" stroke="#ffb347" stroke-width="3.2" stroke-linejoin="round" />
+            <text x="50" y="61" text-anchor="middle" fill="#ffffff" stroke="#181818" stroke-width="3.2" paint-order="stroke fill" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="34" font-weight="900" letter-spacing="1">WV</text>
+          </svg>
+        </div>
         <div class="brand-text-col">
           <div class="brand-title-line">
             <h1 data-i18n="brandName">Wild Vidarbha</h1>
             <span class="host-name" data-i18n="hostName">| Rahul Gupta |</span>
           </div>
-          <div class="exp-subtitle" data-i18n="expSubtitle">12+ Years of Experience</div>
+          <div class="exp-subtitle" data-i18n="expSubtitle">12+ Years of Wildlife Experience</div>
         </div>
       </div>
       <div class="sub-pill-wrap">
@@ -723,7 +737,7 @@
     </div>
   </form>
 
-  <p class="footer-note" data-i18n="footerNote">12+ Years of Experience | Rahul Gupta | +91 9890000137</p>
+  <p class="footer-note" data-i18n="footerNote">12+ Years of Wildlife Experience | Rahul Gupta | +91 9890000137</p>
 </div>
 
 <script>
@@ -734,7 +748,7 @@
     en: {
       brandName: "Wild Vidarbha",
       hostName: "| Rahul Gupta |",
-      expSubtitle: "12+ Years of Experience",
+      expSubtitle: "12+ Years of Wildlife Experience",
       subPill: "Jungle Safari Tour Packages | Photography | Adventures | Taxi Rental Service",
       headerLine1: "Enter your safari inquiry details below :",
       headerLine2: "So I can check live gates & your stay availability.!",
@@ -769,13 +783,13 @@
       lblNotes: "Special Requests (Optional)",
       phNotes: "e.g., Need Nagpur pickup, photography Gypsy, 4 safaris, preferred resort tier...",
       btnSubmit: "Send Inquiry on WhatsApp →",
-      footerNote: "12+ Years of Experience | Rahul Gupta | +91 9890000137",
+      footerNote: "12+ Years of Wildlife Experience | Rahul Gupta | +91 9890000137",
       alertPark: "Please select at least one jungle reserve (or 'Not sure')."
     },
     mr: {
       brandName: "वाईल्ड विदर्भ",
       hostName: "| राहुल गुप्ता |",
-      expSubtitle: "१२+ वर्षांचा अनुभव",
+      expSubtitle: "१२+ वर्षांचा वन्यजीव अनुभव",
       subPill: "जंगल सफारी टूर पॅकेजेस | फोटोग्राफी | ॲडव्हेंचर | टॅक्सी रेंटल सर्व्हिस",
       headerLine1: "तुमच्या सफारी चौकशीचा तपशील खाली भरा :",
       headerLine2: "जेणेकरून मी लाईव्ह गेट्स आणि मुक्कामाची उपलब्धता तपासू शकेन.!",
@@ -810,13 +824,13 @@
       lblNotes: "विशेष विनंती (ऐच्छिक)",
       phNotes: "उदा., नागपूर पिकअप हवे, फोटोग्राफी जिप्सी, ४ सफारी, रिसॉर्ट पसंती...",
       btnSubmit: "व्हॉट्सॲपवर चौकशी पाठवा →",
-      footerNote: "१२+ वर्षांचा अनुभव | राहुल गुप्ता | +91 9890000137",
+      footerNote: "१२+ वर्षांचा वन्यजीव अनुभव | राहुल गुप्ता | +91 9890000137",
       alertPark: "कृपया किमान एक जंगल अभयारण्य निवडा (किंवा 'निश्चित नाही' निवडा)."
     },
     hi: {
       brandName: "वाइल्ड विदर्भ",
       hostName: "| राहुल गुप्ता |",
-      expSubtitle: "12+ वर्षों का अनुभव",
+      expSubtitle: "12+ वर्षों का वन्यजीव अनुभव",
       subPill: "जंगल सफारी टूर पैकेज | फोटोग्राफी | एडवेंचर | टैक्सी रेंटल सर्विस",
       headerLine1: "नीचे अपनी सफारी पूछताछ का विवरण भरें :",
       headerLine2: "ताकि मैं लाइव गेट्स और स्टे की उपलब्धता जांच सकूं.!",
@@ -851,7 +865,7 @@
       lblNotes: "विशेष अनुरोध (वैकल्पिक)",
       phNotes: "उदा., नागपुर पिकअप चाहिए, फोटोग्राफी जिप्सी, 4 सफारी, पसंदीदा रिसॉर्ट...",
       btnSubmit: "व्हाट्सएप पर पूछताछ भेजें →",
-      footerNote: "12+ वर्षों का अनुभव | राहुल गुप्ता | +91 9890000137",
+      footerNote: "12+ वर्षों का वन्यजीव अनुभव | राहुल गुप्ता | +91 9890000137",
       alertPark: "कृपया कम से कम एक जंगल अभयारण्य चुनें (या 'तय नहीं' चुनें)।"
     }
   };
